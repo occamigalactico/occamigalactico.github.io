@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Links do occami</title>
+<meta name="description" content="Lives de games na Twitch, na Kick e no YouTube ao mesmo tempo. Todos os links do occami.">
+<meta name="theme-color" content="#07070A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2307070A'/%3E%3Ccircle cx='50' cy='50' r='34' fill='none' stroke='%23E8404F' stroke-width='9' stroke-linecap='round' stroke-dasharray='171.5 42.1' stroke-dashoffset='-126.5'/%3E%3Cline x1='27' y1='71' x2='73' y2='29' stroke='%23F2F2F4' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://occamigalactico.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://occamigalactico.github.io/">
+<meta property="og:title" content="occami | lives e links">
+<meta property="og:description" content="Lives de games na Twitch, na Kick e no YouTube ao mesmo tempo. Escolhe onde você prefere assistir.">
+<meta property="og:image" content="https://occamigalactico.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a porta de entrada da live, noite e neon, sem enrolação
+   IDEA a tela de "começando em breve" da própria live, virada cartão de visita
+   PICTURE a foto do occami dentro do anel vermelho do OCCAMI, chão synthwave andando lá embaixo
+   COLOUR preto #07070A, vermelho #E8404F, branco; roxo/verde/vermelho só nas plataformas
+   TYPE Rajdhani 700 (marca) + Inter (texto)
+   LAYOUT uma coluna de até 460px; foto, nome, 3 botões da live, 3 links de fora da live */
+:root{color-scheme:dark;--bg:#07070A;--ink:#F4F4F6;--muted:#A9A8B3;--red:#E8404F;--card:#101016;--line:rgba(255,255,255,.09)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100svh}
+a{color:inherit;text-decoration:none}
+.scene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.glow{position:absolute;inset:0;background:radial-gradient(ellipse 70% 45% at 50% 28%,rgba(160,32,48,.5),rgba(80,16,26,.2) 50%,transparent 80%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:40px 40px;background-position:center top;-webkit-mask-image:radial-gradient(ellipse 80% 55% at 50% 30%,#000 20%,transparent 80%);mask-image:radial-gradient(ellipse 80% 55% at 50% 30%,#000 20%,transparent 80%)}
+.floor{position:absolute;left:0;right:0;bottom:0;height:34vh}
+.floor canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.floor::before{content:"";position:absolute;left:0;right:0;top:-2px;height:2px;background:linear-gradient(90deg,transparent,var(--red),transparent);box-shadow:0 0 18px var(--red)}
+.ember{position:absolute;bottom:-10px;width:5px;height:5px;border-radius:50%;background:radial-gradient(circle,rgba(255,140,120,.95),rgba(232,64,79,0) 70%);animation:up linear infinite}
+@keyframes up{to{transform:translateY(-110vh)}}
+@media (prefers-reduced-motion:reduce){.ember,.eq i{animation:none}}
+main{position:relative;z-index:1;max-width:460px;margin:0 auto;padding:16px 18px 56px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+.brand{display:flex;align-items:center;gap:8px;font:700 clamp(15px,4.6vw,21px)/1 Rajdhani,sans-serif;letter-spacing:.1em;white-space:nowrap}
+.brand b{color:var(--red);font-weight:700}
+.brand svg{flex:none;filter:drop-shadow(0 0 6px rgba(232,64,79,.9))}
+.sound{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;justify-content:center;padding:0 14px;border-radius:22px;border:1px solid rgba(232,64,79,.5);background:rgba(16,16,22,.85);color:var(--ink);font:600 14px/1 Inter,sans-serif;cursor:pointer}
+.sound:hover{border-color:var(--red)}
+.sound:focus-visible,.card:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.eq{display:flex;align-items:flex-end;gap:2px;height:14px}
+.eq i{width:3px;height:4px;background:var(--red);border-radius:1px}
+.on .eq i{animation:bar .9s ease-in-out infinite alternate}
+.on .eq i:nth-child(2){animation-delay:-.3s}
+.on .eq i:nth-child(3){animation-delay:-.6s}
+@keyframes bar{from{height:3px}to{height:14px}}
+.sound svg{width:18px;height:18px}
+@media(max-width:420px){.sound .lbl{display:none}.sound{padding:0 12px}}
+.hero{position:relative;height:clamp(300px,82vw,380px);margin:6px auto 0;display:grid;place-items:end center}
+.ring{position:absolute;z-index:0;left:50%;top:46%;width:86%;aspect-ratio:1;transform:translate(-50%,-50%);overflow:visible;filter:drop-shadow(0 0 16px rgba(232,64,79,.85)) drop-shadow(0 0 40px rgba(232,64,79,.45))}
+.hero img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:block;height:100%;width:auto;max-width:none;-webkit-mask-image:linear-gradient(#000 58%,transparent 94%),linear-gradient(90deg,transparent 0%,#000 20%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(#000 58%,transparent 94%),linear-gradient(90deg,transparent 0%,#000 20%,#000 88%,transparent 100%);mask-composite:intersect;filter:drop-shadow(0 0 18px rgba(232,64,79,.35))}
+h1{margin:-8px 0 0;text-align:center;font:700 clamp(46px,13vw,60px)/1 Rajdhani,sans-serif;letter-spacing:.04em;text-shadow:0 0 26px rgba(232,64,79,.55)}
+.lead{margin:8px auto 0;max-width:34ch;text-align:center;color:var(--muted);font-size:16px;text-wrap:balance}
+h2{margin:30px 0 12px;font:700 22px/1.1 Rajdhani,sans-serif;letter-spacing:.02em;color:var(--ink);display:flex;align-items:center;gap:10px}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(232,64,79,.6),transparent)}
+.list{display:grid;gap:12px}
+.card{--c:#E8404F;--t:#fff;display:grid;grid-template-columns:54px minmax(0,1fr) 22px;align-items:center;gap:14px;min-height:76px;padding:11px 16px 11px 11px;border-radius:14px;background:linear-gradient(100deg,color-mix(in srgb,var(--c) 20%,var(--card)),var(--card) 62%);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);transition:transform .15s,box-shadow .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--c);box-shadow:0 0 26px color-mix(in srgb,var(--c) 35%,transparent)}
+.card:active{transform:translateY(0) scale(.99)}
+.tile{display:grid;place-items:center;width:54px;height:54px;border-radius:11px;background:var(--c);color:var(--t);font:700 30px/1 Rajdhani,sans-serif;box-shadow:0 0 18px color-mix(in srgb,var(--c) 55%,transparent)}
+.tile svg{width:30px;height:30px;fill:currentColor}
+.small .tile svg{width:24px;height:24px}
+.tile.ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
+.txt{display:grid;gap:2px}
+.txt b{font:700 25px/1.05 Rajdhani,sans-serif;letter-spacing:.03em}
+.txt small{font-size:13.5px;color:var(--muted);overflow-wrap:anywhere}
+.go{width:22px;height:22px;color:var(--muted)}
+.card:hover .go{color:var(--ink)}
+.small .card{min-height:64px}
+.small .tile{width:44px;height:44px;border-radius:10px;font-size:24px}
+.small .card{grid-template-columns:44px minmax(0,1fr) 22px}
+.small .txt b{font-size:21px}
+footer{margin-top:34px;text-align:center;color:var(--muted);font-size:13px}
+footer b{color:var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+<div class="scene" aria-hidden="true">
+  <div class="glow"></div>
+  <div class="grid"></div>
+  <div class="floor"><canvas id="floor"></canvas></div>
+  <div id="embers"></div>
+</div>
+
+<main>
+  <div class="top">
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="none" stroke="#E8404F" stroke-width="8" stroke-linecap="round" stroke-dasharray="191.7 47.1" stroke-dashoffset="-141.3"/><line x1="24.2" y1="73.6" x2="75.2" y2="26.9" stroke="#F2F2F4" stroke-width="7" stroke-linecap="round"/></svg>
+      <span>OCCAMI<b>GALACTICO</b></span>
+    </div>
+    <button class="sound" id="sound" type="button" aria-pressed="false" aria-label="Ligar ou desligar a música">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">Som</span>
+    </button>
+  </div>
+
+  <div class="hero">
+    <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="#E8404F" stroke-width="6.9" stroke-linecap="round" stroke-dasharray="222 54.5" stroke-dashoffset="-163.6"/></svg>
+    <img src="occami.webp" alt="Foto do occami de óculos laranja e camisa branca" width="760" height="962">
+  </div>
+  <h1>occami</h1>
+  <p class="lead">Lives de games na Twitch, na Kick e no YouTube ao mesmo tempo. Escolhe onde você prefere assistir.</p>
+
+  <h2>Assistir a live</h2>
+  <nav class="list" aria-label="Plataformas da live">
+    <a class="card" style="--c:#9146FF" href="https://www.twitch.tv/occamigalactico" target="_blank" rel="noopener">
+      <span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg></span>
+      <span class="txt"><b>Twitch</b><small>twitch.tv/occamigalactico</small></span>
+      <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <a class="card" style="--c:#53FC18;--t:#07070A" href="https://kick.com/occamigalactico" target="_blank" rel="noopener">
+      <span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M1.333 0h8v5.333H12V2.667h2.667V0h8v8H20v2.667h-2.667v2.666H20V16h2.667v8h-8v-2.667H12v-2.666H9.333V24h-8Z"/></svg></span>
+      <span class="txt"><b>Kick</b><small>kick.com/occamigalactico</small></span>
+      <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <a class="card" style="--c:#FF0033" href="https://www.youtube.com/@occamigalactico/live" target="_blank" rel="noopener">
+      <span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.930 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></span>
+      <span class="txt"><b>YouTube</b><small>youtube.com/@occamigalactico</small></span>
+      <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </nav>
+
+  <h2>Fora da live</h2>
+  <nav class="list small" aria-label="Outras redes">
+    <a class="card" style="--c:#E1306C" href="https://www.instagram.com/occamigalactico" target="_blank" rel="noopener">
+      <span class="tile ig" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span>
+      <span class="txt"><b>Instagram</b><small>Clipes e aviso de live</small></span>
+      <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <a class="card" style="--c:#5865F2" href="https://discord.gg/yjTk7BYtny" target="_blank" rel="noopener">
+      <span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></span>
+      <span class="txt"><b>Discord</b><small>Servidor Mugiwaras, a resenha fora da live</small></span>
+      <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <a class="card" style="--c:#32BCAD" href="https://livepix.gg/occami" target="_blank" rel="noopener">
+      <span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.283 18.36a3.505 3.505 0 0 0 2.493-1.032l3.6-3.6a.684.684 0 0 1 .946 0l3.613 3.613a3.504 3.504 0 0 0 2.493 1.032h.71l-4.56 4.56a3.647 3.647 0 0 1-5.156 0L4.85 18.36ZM18.428 5.627a3.505 3.505 0 0 0-2.493 1.032l-3.613 3.614a.67.67 0 0 1-.946 0l-3.6-3.6A3.505 3.505 0 0 0 5.283 5.64h-.434l4.573-4.572a3.646 3.646 0 0 1 5.156 0l4.559 4.559ZM1.068 9.422 3.79 6.699h1.492a2.483 2.483 0 0 1 1.744.722l3.6 3.6a1.73 1.73 0 0 0 2.443 0l3.614-3.613a2.482 2.482 0 0 1 1.744-.723h1.767l2.737 2.737a3.646 3.646 0 0 1 0 5.156l-2.736 2.736h-1.768a2.482 2.482 0 0 1-1.744-.722l-3.613-3.613a1.77 1.77 0 0 0-2.444 0l-3.6 3.6a2.483 2.483 0 0 1-1.744.722H3.791l-2.723-2.723a3.646 3.646 0 0 1 0-5.156"/></svg></span>
+      <span class="txt"><b>Apoiar a live</b><small>PIX pelo LivePix, aparece na tela</small></span>
+      <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </nav>
+
+  <footer><b>@occamigalactico</b> em todo lugar</footer>
+</main>
+
+<script>
+{
+  // brasas subindo
+  const box = document.getElementById('embers');
+  let seed = 7;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  box.innerHTML = Array.from({ length: 16 }, () => {
+    const s = 3 + rnd() * 5, d = 9 + rnd() * 10;
+    return `<i class="ember" style="left:${(rnd() * 100).toFixed(1)}%;width:${s.toFixed(1)}px;height:${s.toFixed(1)}px;animation-duration:${d.toFixed(1)}s;animation-delay:-${(rnd() * d).toFixed(1)}s"></i>`;
+  }).join('');
+
+
+  // chão synthwave desenhado em canvas (sem 3D do CSS, que piscava no celular)
+  const cv = document.getElementById('floor'), g = cv.getContext('2d');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let FW = 0, FH = 0, phase = 0, last = 0;
+  function size() {
+    const r = cv.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+    FW = r.width; FH = r.height; cv.width = Math.round(FW * d); cv.height = Math.round(FH * d);
+    g.setTransform(d, 0, 0, d, 0, 0);
+  }
+  function drawFloor(t) {
+    if (!FW) size();
+    const dt = last ? Math.min(t - last, 50) : 16; last = t;
+    if (!still) phase = (phase + dt / 1600) % 1;
+    g.clearRect(0, 0, FW, FH);
+    const cx = FW / 2, N = 14;
+    g.lineWidth = 1.5;
+    for (let i = 0; i < N; i++) {
+      const z = (i + 1 - phase) / N;               // 0 no horizonte, 1 perto
+      if (z <= 0) continue;
+      const y = FH * Math.pow(z, 2.2);
+      g.strokeStyle = `rgba(232,64,79,${(0.08 + 0.55 * z).toFixed(3)})`;
+      g.beginPath(); g.moveTo(0, y); g.lineTo(FW, y); g.stroke();
+    }
+    const grad = g.createLinearGradient(0, 0, 0, FH);
+    grad.addColorStop(0, 'rgba(232,64,79,0.05)'); grad.addColorStop(1, 'rgba(232,64,79,0.6)');
+    g.strokeStyle = grad;
+    const step = Math.max(FW, 360) / 9;
+    for (let k = -12; k <= 12; k++) {
+      g.beginPath(); g.moveTo(cx + k * step * 0.12, 0); g.lineTo(cx + k * step * 1.6, FH); g.stroke();
+    }
+    if (!still && !document.hidden) requestAnimationFrame(drawFloor);
+  }
+  const ro = new ResizeObserver(() => { size(); if (still) drawFloor(0); });
+  ro.observe(cv);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !still) { last = 0; requestAnimationFrame(drawFloor); } });
+  requestAnimationFrame(drawFloor);
+
+  // trilha synthwave feita na hora (sem direitos autorais): Lá menor, 96 BPM, Am F C G
+  const btn = document.getElementById('sound');
+  let ctx = null, master = null, rev = null, dly = null, on = false, timer = null, next = 0, stepN = 0, noise = null;
+  let userOff = false;
+  try { userOff = localStorage.getItem('occami-som') === 'off'; } catch (e) {}
+  const BPM = 96, STEP = 60 / BPM / 4;
+  const CH = [[57, 60, 64], [53, 57, 60], [55, 60, 64], [55, 59, 62]];
+  const ROOT = [33, 29, 36, 31];
+  const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+
+  function build() {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -16; comp.ratio.value = 4;
+    master = ctx.createGain(); master.gain.value = 0;
+    master.connect(comp); comp.connect(ctx.destination);
+    rev = ctx.createConvolver();
+    const len = ctx.sampleRate * 2.6, ir = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); }
+    rev.buffer = ir;
+    const rg = ctx.createGain(); rg.gain.value = 0.32; rev.connect(rg); rg.connect(master);
+    dly = ctx.createDelay(1); dly.delayTime.value = STEP * 3;
+    const fb = ctx.createGain(); fb.gain.value = 0.32; const dg = ctx.createGain(); dg.gain.value = 0.4;
+    dly.connect(fb); fb.connect(dly); dly.connect(dg); dg.connect(master);
+    noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+    const nd = noise.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+  }
+  function voice(type, f, t, dur, vol, cut, sends) {
+    const o = ctx.createOscillator(), g = ctx.createGain(), lp = ctx.createBiquadFilter();
+    o.type = type; o.frequency.value = f; lp.type = 'lowpass'; lp.frequency.value = cut;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + Math.min(0.02, dur / 3));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(lp); lp.connect(g); g.connect(master);
+    if (sends) { g.connect(sends.rev ? rev : master); if (sends.dly) g.connect(dly); }
+    o.start(t); o.stop(t + dur + 0.05);
+  }
+  function pad(chord, t, dur) {
+    chord.forEach(m => [-7, 7].forEach(dt => {
+      const o = ctx.createOscillator(), g = ctx.createGain(), lp = ctx.createBiquadFilter();
+      o.type = 'sawtooth'; o.frequency.value = hz(m); o.detune.value = dt; lp.type = 'lowpass'; lp.frequency.value = 1100;
+      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.022, t + 0.6); g.gain.linearRampToValueAtTime(0.0001, t + dur + 0.4);
+      o.connect(lp); lp.connect(g); g.connect(master); g.connect(rev); o.start(t); o.stop(t + dur + 0.5);
+    }));
+  }
+  function kick(t) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.14);
+    g.gain.setValueAtTime(0.9, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.36);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.4);
+  }
+  function hit(t, vol, freq, dur, toRev) {
+    const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    s.buffer = noise; f.type = toRev ? 'bandpass' : 'highpass'; f.frequency.value = freq;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(f); f.connect(g); g.connect(master); if (toRev) g.connect(rev);
+    s.start(t); s.stop(t + dur + 0.02);
+  }
+  function play(n, t) {
+    const bar = Math.floor(n / 16) % 4, s = n % 16, ch = CH[bar];
+    if (s === 0) pad(ch, t, STEP * 16);
+    if (s % 8 === 0 || s === 10) kick(t);
+    if (s === 4 || s === 12) { hit(t, 0.32, 1800, 0.22, true); voice('triangle', 190, t, 0.08, 0.12, 2000); }
+    if (s % 2 === 0) hit(t, s % 4 === 2 ? 0.07 : 0.04, 7500, 0.05);
+    if (s % 2 === 0) voice('sawtooth', hz(ROOT[bar] + ([0, 0, 12, 0, 0, 12, 0, 12][s / 2])), t, STEP * 1.8, 0.16, 520);
+    const arp = [0, 1, 2, 1, 2, 0, 1, 2, 0, 2, 1, 2, 0, 1, 2, 1];
+    if (bar % 2 === 1 || n >= 64) voice('square', hz(ch[arp[s]] + 12), t, STEP * 0.9, 0.035, 2600, { dly: true });
+  }
+  function tick() {
+    while (next < ctx.currentTime + 0.15) { play(stepN, next); stepN = (stepN + 1) % 128; next += STEP; }
+  }
+  async function start() {
+    if (!ctx) build();
+    try { await ctx.resume(); } catch (e) { return; }
+    if (!timer) { next = ctx.currentTime + 0.08; timer = setInterval(tick, 25); }
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.setTargetAtTime(0.5, ctx.currentTime, 0.4);
+    on = true; ui();
+  }
+  function stop() {
+    if (!ctx) return;
+    master.gain.setTargetAtTime(0, ctx.currentTime, 0.15);
+    setTimeout(() => { if (!on) { clearInterval(timer); timer = null; ctx.suspend(); } }, 600);
+    on = false; ui();
+  }
+  function ui() {
+    btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', String(on));
+  }
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    if (on) { userOff = true; stop(); } else { userOff = false; start(); }
+    try { localStorage.setItem('occami-som', userOff ? 'off' : 'on'); } catch (e2) {}
+  });
+  const first = () => { if (!on && !userOff) start(); };
+  document.addEventListener('pointerdown', first, { once: true });
+  document.addEventListener('keydown', first, { once: true });
+  ui();
+}
+</script>
+</body>
+</html>
